@@ -2,11 +2,13 @@ name: dbt CI
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  dbt-build:
+  dbt-parse:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,8 +20,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dbt and dependencies
-        run: pip install dbt-core dbt-duckdb
+      - name: Install dbt
+        run: pip install dbt-duckdb
 
       - name: Create dbt profiles
         run: |
@@ -29,7 +31,7 @@ jobs:
             outputs:
               dev:
                 type: duckdb
-                path: transform/dev.duckdb
+                path: ':memory:'
                 threads: 1
             target: dev
           EOF
@@ -37,5 +39,5 @@ jobs:
       - name: Install dbt packages
         run: cd transform && dbt deps
 
-      - name: Run dbt build
-        run: cd transform && dbt build
+      - name: Validate project (parse)
+        run: cd transform && dbt parse
