@@ -63,19 +63,22 @@ dbt build
 ```
 
 ## Project Structure
+
+```
 olist-analytics-engineering/
-├── extract/ # Python extraction scripts
-│ └── load_olist.py # Idempotent CSV loader
-├── transform/ # dbt project
-│ ├── models/
-│ │ ├── staging/ # Raw data cleaning and renaming
-│ │ ├── intermediate/ # Joins and business logic
-│ │ └── marts/ # Fact tables and dimensions
-│ ├── snap_dim_customers/ # SCD Type 2 (dim_customers)
-│ ├── tests/ # Data reconciliation tests
-│ └── macros/ # Reusable SQL macros
-├── docs/ # Architecture diagrams and screenshots
-└── .github/workflows/ # CI pipeline
+├── extract/                 # Python extraction scripts
+│   └── load_olist.py        # Idempotent CSV loader
+├── transform/               # dbt project
+│   ├── models/
+│   │   ├── staging/         # Raw data cleaning and renaming
+│   │   ├── intermediate/    # Joins and business logic
+│   │   └── marts/           # Fact tables and dimensions
+│   ├── snapshots/           # SCD Type 2 (snap_dim_customers)
+│   ├── tests/               # Data reconciliation tests
+│   └── macros/              # Reusable SQL macros
+├── docs/                    # Diagrams, screenshots and dbt docs
+└── .github/workflows/       # CI pipeline
+```
 
 
 ## Data Quality
