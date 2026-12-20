@@ -93,6 +93,21 @@ olist-analytics-engineering/
 
 GitHub Actions validates the dbt project (dbt deps and dbt parse) on every pull request and on push to main. The full dbt build runs locally, because the Olist CSVs are not stored in the repo.
 
+## Orchestration
+
+The pipeline runs as an Apache Airflow DAG (`airflow/dags/olist_pipeline.py`): extract raw CSVs into DuckDB, then `dbt deps`, `dbt run`, `dbt snapshot` and `dbt test`. Each task has 2 retries and a failure callback. Airflow runs in Docker (LocalExecutor, dbt in its own virtualenv inside the image).
+
+![Airflow DAG](docs/airflow_dag.png)
+
+To run it locally, set `OLIST_DATA_HOST_DIR` in `airflow/.env` to the folder with the Olist CSVs, then from the `airflow` folder:
+
+    docker compose build
+    docker compose up airflow-init
+    docker compose up -d
+
+The UI is at http://localhost:8080 (user and password: `airflow`).
+
+
 ## Dataset
 
 [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) - 100K orders from 2016 to 2018 across multiple Brazilian marketplaces.

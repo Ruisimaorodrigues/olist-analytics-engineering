@@ -1,0 +1,7 @@
+olist_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /opt/airflow/olist/transform/dev.duckdb
+      threads: 1
