@@ -1,7 +1,7 @@
 {{ config(materialized='view') }}
 
 with source as (
-    select * from read_csv_auto('C:/Users/ruisi/Downloads/Olist dataset/olist_order_reviews_dataset.csv', header=true)
+    select * from {{ source('raw', 'raw_reviews') }}
 ),
 
 renamed as (
