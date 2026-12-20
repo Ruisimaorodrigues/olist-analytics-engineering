@@ -3,9 +3,7 @@
 with source as (
     select *
     from
-        read_csv_auto(
-            'C:/Users/ruisi/learning-python/data/olist_orders_dataset.csv'
-        )
+        {{ source('raw', 'raw_orders') }}
 ),
 
 renamed as (

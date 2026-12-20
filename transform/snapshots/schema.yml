@@ -7,7 +7,7 @@ snapshots:
       Tracks changes to customer_city, customer_state and customer_zip_code.
       One row per customer per version. Active records have dbt_valid_to = NULL.
     columns:
-      - name: customer_sk
+      - name: customer_key
         description: "Surrogate key generated from customer_id."
         tests:
           - not_null

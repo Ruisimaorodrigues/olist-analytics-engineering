@@ -2,7 +2,7 @@
 
 with source as (
     select *
-    from read_csv_auto('C:/Users/ruisi/learning-python/data/olist_sellers_dataset.csv')
+    from {{ source('raw', 'raw_sellers') }}
 ),
 
 renamed as (
