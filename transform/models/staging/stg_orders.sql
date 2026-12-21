@@ -11,9 +11,9 @@ renamed as (
         order_id,
         customer_id,
         order_status,
-        order_purchase_timestamp::timestamp as ordered_at,
-        order_delivered_customer_date::timestamp as delivered_at,
-        order_estimated_delivery_date::timestamp as estimated_delivery_at
+        cast(order_purchase_timestamp as timestamp) as ordered_at,
+        cast(order_delivered_customer_date as timestamp) as delivered_at,
+        cast(order_estimated_delivery_date as timestamp) as estimated_delivery_at
     from source
 )
 
